@@ -5,6 +5,7 @@
 #include "FCFS.h"
 #include "PriorityScheduler.h"
 #include "RoundRobin.h"
+#include "Compare.h"
 
 using namespace std;
 
@@ -16,21 +17,23 @@ int main()
 
     do
     {
-        cout << "\n==============================";
-        cout << "\nCPU SCHEDULER SIMULATOR";
-        cout << "\n==============================";
+        cout << "\n======================================";
+        cout << "\n      CPU SCHEDULER SIMULATOR";
+        cout << "\n======================================";
 
         cout << "\n1. Add Process";
-        cout << "\n2. Display Processes";
-        cout << "\n3. FCFS Scheduling";
-        cout << "\n4. Priority Scheduling";
-        cout << "\n5. Round Robin";
-        cout << "\n6. Exit";
+        cout << "\n2. Delete Process";
+        cout << "\n3. Display Processes";
+        cout << "\n4. FCFS Scheduling";
+        cout << "\n5. Priority Scheduling";
+        cout << "\n6. Round Robin";
+        cout << "\n7. Compare All Algorithms";
+        cout << "\n8. Exit";
 
         cout << "\n\nEnter Choice: ";
         cin >> choice;
 
-        switch(choice)
+        switch (choice)
         {
         case 1:
         {
@@ -55,16 +58,35 @@ int main()
 
         case 2:
         {
-            cout << "\nStored Processes\n";
-
-            for(Process p : processes)
+            if (processes.empty())
             {
-                cout << "P" << p.pid
-                     << " Burst="
-                     << p.burstTime
-                     << " Priority="
-                     << p.priority
-                     << endl;
+                cout << "\nNo Process Available\n";
+                break;
+            }
+
+            int pid;
+            cout << "\nEnter PID to Delete: ";
+            cin >> pid;
+
+            bool found = false;
+
+            for (auto it = processes.begin();
+                it != processes.end();
+                ++it)
+            {
+                if (it->pid == pid)
+                {
+                    processes.erase(it);
+                    found = true;
+
+                    cout << "\nProcess Deleted Successfully\n";
+                    break;
+                }
+            }
+
+            if (!found)
+            {
+                cout << "\nProcess Not Found\n";
             }
 
             break;
@@ -72,7 +94,29 @@ int main()
 
         case 3:
         {
-            if(processes.empty())
+            if (processes.empty())
+            {
+                cout << "\nNo Processes Found\n";
+                break;
+            }
+
+            cout << "\nStored Processes\n\n";
+
+            cout << "PID\tBurst\tPriority\n";
+
+            for (Process p : processes)
+            {
+                cout << p.pid << "\t"
+                    << p.burstTime << "\t"
+                    << p.priority << endl;
+            }
+
+            break;
+        }
+
+        case 4:
+        {
+            if (processes.empty())
             {
                 cout << "\nNo Processes Available\n";
                 break;
@@ -84,9 +128,9 @@ int main()
             break;
         }
 
-        case 4:
+        case 5:
         {
-            if(processes.empty())
+            if (processes.empty())
             {
                 cout << "\nNo Processes Available\n";
                 break;
@@ -98,9 +142,9 @@ int main()
             break;
         }
 
-        case 5:
+        case 6:
         {
-            if(processes.empty())
+            if (processes.empty())
             {
                 cout << "\nNo Processes Available\n";
                 break;
@@ -117,15 +161,38 @@ int main()
             break;
         }
 
-        case 6:
-            cout << "\nProgram Ended\n";
-            break;
+        case 7:
+        {
+            if (processes.empty())
+            {
+                cout << "\nNo Processes Available\n";
+                break;
+            }
 
-        default:
-            cout << "\nInvalid Choice\n";
+            int quantum;
+
+            cout << "\nEnter Quantum For Round Robin: ";
+            cin >> quantum;
+
+            Compare c;
+            c.compareAlgorithms(processes, quantum);
+
+            break;
         }
 
-    } while(choice != 6);
+        case 8:
+        {
+            cout << "\nProgram Ended\n";
+            break;
+        }
+
+        default:
+        {
+            cout << "\nInvalid Choice\n";
+        }
+        }
+
+    } while (choice != 8);
 
     return 0;
 }

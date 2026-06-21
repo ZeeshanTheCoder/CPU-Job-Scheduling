@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="CPU_Scheduler/CPU_Scheduler.vcxproj" />
+  <Project Path="CPU_Scheduler/CPU_Scheduler.vcxproj" Id="e1df331e-291f-4460-8658-0533eaab0e45" />
 </Solution>
